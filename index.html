@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний корпоратив 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b0c;color:#f8e7c7;font-family:Georgia,serif;text-align:center}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,#651b2b,transparent 65%),radial-gradient(ellipse at bottom,#493019,transparent 65%);z-index:-1}
+h1{font-size:clamp(32px,8vw,60px);font-weight:normal;color:#efcd83}
+h2{color:#e9c67d;font-weight:normal;font-size:30px}
+p{line-height:1.8}
+button,.btn{display:inline-block;padding:15px 25px;border:1px solid #e9c67d;border-radius:30px;background:linear-gradient(120deg,#f5dda4,#b78a39);color:#24130d;font-size:16px;font-family:inherit;cursor:pointer;text-decoration:none;margin:10px}
+#cover{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse,#641c2b,#10090b 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1s}
+.envelope{width:280px;height:180px;background:linear-gradient(135deg,#70192c,#350812);border:1px solid #d8b46b;position:relative;box-shadow:0 0 50px #c3974544;margin:25px auto;cursor:pointer}
+.flap{position:absolute;inset:0;background:linear-gradient(#a33c4e,#510e1e);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .8s}
+.seal{position:absolute;top:80px;left:115px;width:50px;height:50px;background:linear-gradient(135deg,#ffe2a0,#a87525);border-radius:50%;color:#5b3014;display:grid;place-items:center;font-size:30px;box-shadow:0 3px 8px #0008}
+.open .flap{transform:rotateX(180deg)}
+.open .seal{opacity:0}
+main{max-width:760px;margin:auto;padding:30px 18px}
+section{padding:32px 18px;margin:24px 0;border:1px solid #b88e4855;border-radius:18px;background:#170e12cc}
+.hero{padding:65px 10px 30px}
+.ornament{color:#d7b16a;letter-spacing:8px;font-size:23px}
+.year{font-size:75px;color:#e7c47e;letter-spacing:10px;text-shadow:0 0 30px #e6b44c55}
+.date{font-size:28px;color:#f5d693}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.timer div{padding:14px 3px;border:1px solid #a77c42;border-radius:10px;background:#33131b}
+.timer strong{display:block;font-size:30px;color:#f6d899}
+.timer small{font-size:12px}
+.program{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{padding:22px 8px;border:1px solid #ac854944;border-radius:12px;background:#30141c}
+.item span{display:block;font-size:30px;margin-bottom:10px}
+.item small{display:block;margin-top:8px;color:#d4bda0}
+details{padding:15px;text-align:left;border-bottom:1px solid #ac854944}
+summary{cursor:pointer;color:#edce8b;font-size:19px}
+.poster{width:100%;border-radius:12px;margin-top:20px}
+.snow{position:fixed;top:-20px;pointer-events:none;z-index:30;color:#fff5dc;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(35px,110vh) rotate(360deg)}}
+#music{position:fixed;bottom:12px;right:12px;z-index:10;padding:12px}
+footer{padding:35px 0;color:#d9ba83}
+</style>
+</head>
+<body>
+
+<div id="cover">
+<div class="ornament">✦ ❄ ✦</div>
+<p>Для вас особенное приглашение...</p>
+<div class="envelope" id="envelope" onclick="openInvite()">
+<div class="flap"></div>
+<div class="seal">❄</div>
+</div>
+<button onclick="openInvite()">Открыть приглашение</button>
+</div>
+
+<main>
+<div class="hero">
+<div class="ornament">✦ ❄ ✦</div>
+<p>ВОЛШЕБСТВО НОВОГОДНЕЙ НОЧИ</p>
+<div class="year">2027</div>
+<h1>Новогодний<br>корпоратив</h1>
+<div class="ornament">──── ✧ ────</div>
+<p class="date">19 декабря 2026</p>
+<p>Суббота • ASTAM Banquet Hall</p>
+</div>
+
+<section>
+<h2>Дорогие коллеги!</h2>
+<p>Приглашаем вас на праздничный вечер, наполненный новогодним волшебством, радостью, улыбками и прекрасным настроением!</p>
+<p>Давайте вместе проводим уходящий год, оставим рабочие заботы позади и насладимся тёплой атмосферой в кругу нашего замечательного коллектива.</p>
+<p>Пусть этот вечер подарит нам яркие эмоции, незабываемые моменты и приятные воспоминания!</p>
+</section>
+
+<section>
+<h2>До нашей встречи</h2>
+<div class="timer">
+<div><strong id="days">00</strong><small>Дней</small></div>
+<div><strong id="hours">00</strong><small>Часов</small></div>
+<div><strong id="minutes">00</strong><small>Минут</small></div>
+<div><strong id="seconds">00</strong><small>Секунд</small></div>
+</div>
+</section>
+
+<section>
+<div class="ornament">✦</div>
+<h2>Когда и где?</h2>
+<p class="date">19 декабря</p>
+<p>Сбор гостей — <b>19:00</b><br>
+Начало программы — <b>19:30</b></p>
+<h2>ASTAM Banquet Hall</h2>
+<p>г. Костанай</p>
+<a class="btn" href="https://2gis.kz/kostanay/search/ASTAM" target="_blank" rel="noopener">📍 Как добраться — 2ГИС</a>
+</section>
+
+<section>
+<h2>Вас ждут</h2>
+<div class="program">
+<div class="item"><span>🎤</span>Группа MANGO<small>Главный гость</small></div>
+<div class="item"><span>🎙️</span>Айдар Абдрахов<small>Ведущий</small></div>
+<div class="item"><span>💃</span>ESTEL<small>Шоу-балет</small></div>
+<div class="item"><span>📸</span>Евгения Киреева<small>Фотограф</small></div>
+<div class="item"><span>🎁</span>Ценные подарки и призы</div>
+<div class="item"><span>🥂</span>Праздничное меню</div>
+</div>
+<img class="poster" src="program.jpg" alt="Праздничная программа ASTAM" onerror="this.style.display='none'">
+</section>
+
+<section>
+<h2>Новогоднее меню</h2>
+<p>Изысканные блюда праздничного вечера</p>
+<details>
+<summary>Холодные закуски</summary>
+<p>Сет для компании<br>
+Праздничная закуска<br>
+Куриный рулет<br>
+Рыба в кляре</p>
+</details>
+<details>
+<summary>Салаты</summary>
+<p>Традиционное «Под шубой»<br>
+Ганаш<br>
+Белая ночь</p>
+</details>
+<details>
+<summary>Горячие блюда</summary>
+<p>Бешбармак<br>
+Гюмри<br>
+Баурсаки<br>
+Хлебная корзина</p>
+</details>
+</section>
+
+<section>
+<div class="ornament">✧</div>
+<h2>Дресс-код</h2>
+<p class="date">Свободный праздничный</p>
+<p>Главное — прекрасное настроение!</p>
+</section>
+
+<footer>
+<div class="ornament">✦ ❄ ✦</div>
+<h2>Будем рады видеть каждого из вас!</h2>
+<p>До встречи на нашем новогоднем празднике!</p>
+<div class="year">2027</div>
+</footer>
+</main>
+
+<button id="music" onclick="toggleMusic()">♫ Музыка</button>
+
+<script>
+function openInvite(){
+document.getElementById('envelope').classList.add('open');
+setTimeout(()=>{
+document.getElementById('cover').style.opacity='0';
+setTimeout(()=>document.getElementById('cover').style.display='none',1000);
+},650);
+if(!playing)toggleMusic();
+}
+
+function countdown(){
+let t=Math.max(0,new Date('2026-12-19T19:00:00+05:00').getTime()-Date.now());
+let values=[Math.floor(t/86400000),Math.floor(t/3600000)%24,Math.floor(t/60000)%60,Math.floor(t/1000)%60];
+['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+}
+countdown();
+setInterval(countdown,1000);
+
+for(let i=0;i<40;i++){
+let s=document.createElement('span');
+s.className='snow';
+s.textContent=i%3===0?'✧':'❄';
+s.style.left=Math.random()*100+'vw';
+s.style.fontSize=(7+Math.random()*14)+'px';
+s.style.opacity=.3+Math.random()*.6;
+s.style.animationDuration=(7+Math.random()*12)+'s';
+s.style.animationDelay=-Math.random()*15+'s';
+document.body.appendChild(s);
+}
+
+let audio,playing=false,loop;
+function melody(){
+let notes=[64,64,64,0,64,64,64,0,64,67,60,62,64,0,0,0,65,65,65,65,65,64,64,64,64,62,62,64,62,0,67,0];
+notes.forEach((n,i)=>{
+if(!n)return;
+let o=audio.createOscillator(),g=audio.createGain();
+let t=audio.currentTime+i*.32;
+o.type='sine';
+o.frequency.value=440*Math.pow(2,(n-69)/12);
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(.08,t+.015);
+g.gain.exponentialRampToValueAtTime(.0001,t+.29);
+o.connect(g);g.connect(audio.destination);
+o.start(t);o.stop(t+.31);
+});
+}
+async function toggleMusic(){
+if(playing){
+clearInterval(loop);
+playing=false;
+await audio.suspend();
+document.getElementById('music').textContent='♫ Музыка';
+}else{
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+await audio.resume();
+playing=true;
+melody();
+loop=setInterval(melody,10500);
+document.getElementById('music').textContent='Ⅱ Выключить';
+}
+}
+</script>
+</body>
+</html>
