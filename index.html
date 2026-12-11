@@ -46,11 +46,11 @@ footer{padding:35px 0;color:#d9ba83}
 <div id="cover">
 <div class="ornament">✦ ❄ ✦</div>
 <p>Для вас особенное приглашение...</p>
-<div class="envelope" id="envelope" onclick="openInvite()">
+<div class="envelope" id="envelope" onclick="if(audio.paused) toggleMusic(); openInvite();">
 <div class="flap"></div>
 <div class="seal">❄</div>
 </div>
-<button onclick="openInvite()">Открыть приглашение</button>
+<button onclick="if(audio.paused) toggleMusic(); openInvite();">Открыть приглашение</button>
 </div>
 
 <main>
