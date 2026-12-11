@@ -179,21 +179,52 @@ document.body.appendChild(s);
 
 let audio,playing=false,loop;
 function melody(){
-let notes=[64,64,64,0,64,64,64,0,64,67,60,62,64,0,0,0,65,65,65,65,65,64,64,64,64,62,62,64,62,0,67,0];
-notes.forEach((n,i)=>{
-if(!n)return;
-let o=audio.createOscillator(),g=audio.createGain();
-let t=audio.currentTime+i*.32;
-o.type='sine';
-o.frequency.value=440*Math.pow(2,(n-69)/12);
-g.gain.setValueAtTime(.0001,t);
-g.gain.exponentialRampToValueAtTime(.08,t+.015);
-g.gain.exponentialRampToValueAtTime(.0001,t+.29);
-o.connect(g);g.connect(audio.destination);
-o.start(t);o.stop(t+.31);
-});
-}
-async function toggleMusic(){
+  const notes=[
+    76,76,76,0,76,76,76,0,
+    76,79,72,74,76,0,0,0,
+    77,77,77,77,77,76,76,76,
+    76,74,74,76,74,0,79,0
+  ];
+  const start=audio.currentTime+0.03;
+  const beat=0.328125;
+
+  function tone(n,t,d,v,type){
+    const o=audio.createOscillator();
+    const g=audio.createGain();
+    o.type=type;
+    o.frequency.value=440*Math.pow(2,(n-69)/12);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(v,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);
+    g.connect(audio.destination);
+    o.start(t);
+    o.stop(t+d+0.01);
+  }
+
+  notes.forEach((n,i)=>{
+    const t=start+i*beat;
+    if(n){
+      tone(n,t,0.25,0.09,'triangle');
+      tone(n+12,t,0.16,0.025,'sine');
+    }
+    const chord=i<16?[48,60,64,67]:
+      i<24?[53,60,65,69]:[55,62,67,71];
+
+    if(i%4===0){
+      tone(chord[0],t,0.28,0.12,'triangle');
+    }
+    if(i%4===2){
+      tone(chord[0]+7,t,0.22,0.09,'triangle');
+    }
+    if(i%2===1){
+      chord.slice(1).forEach(k=>{
+        tone(k,t,0.12,0.025,'triangle');
+      });
+    }
+    tone(96,t,0.045,0.012,'sine');
+  });
+}async function toggleMusic(){
 if(playing){
 clearInterval(loop);
 playing=false;
